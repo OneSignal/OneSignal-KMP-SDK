@@ -77,6 +77,16 @@ enum class FeatureFlag(
         "sdk_never_crash_enabled",
         FeatureActivationMode.APP_STARTUP,
     ),
+
+    /**
+     * Hold OpRepo HTTP under SyncJob when the app is backgrounded. Absent means off (legacy:
+     * daemon-thread execute after batching). IMMEDIATE so a hangup kill-switch lands on the next
+     * flags fetch without a cold start.
+     */
+    SDK_OPREPO_BACKGROUND_HOLD(
+        "sdk_oprepo_background_hold",
+        FeatureActivationMode.IMMEDIATE,
+    ),
     ;
 
     fun isEnabledIn(enabledKeys: Set<String>): Boolean = enabledKeys.contains(key)

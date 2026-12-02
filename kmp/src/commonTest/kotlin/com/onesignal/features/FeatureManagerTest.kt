@@ -78,6 +78,22 @@ class FeatureFlagTest {
         assertTrue(present.isEnabled(FeatureFlag.SDK_NEVER_CRASH_ENABLED))
         assertEquals(setOf(FeatureFlag.SDK_NEVER_CRASH_ENABLED.key), appStartupKeysIn(listOf("SDK_Never_Crash_Enabled")))
     }
+
+    @Test
+    fun oprepoBackgroundHoldIsImmediateAndOffWhenAbsent() {
+        assertEquals("sdk_oprepo_background_hold", FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD.key)
+        assertEquals(
+            FeatureActivationMode.IMMEDIATE,
+            FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD.activationMode,
+        )
+        val absent = FeatureManager()
+        absent.refresh(emptyList(), applyAppStartupFlags = true)
+        assertFalse(absent.isEnabled(FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD))
+
+        val present = FeatureManager()
+        present.refresh(listOf("sdk_oprepo_background_hold"), applyAppStartupFlags = true)
+        assertTrue(present.isEnabled(FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD))
+    }
 }
 
 class FeatureManagerTest {
