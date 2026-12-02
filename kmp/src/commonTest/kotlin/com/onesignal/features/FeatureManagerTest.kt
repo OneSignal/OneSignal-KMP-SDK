@@ -80,6 +80,15 @@ class FeatureFlagTest {
     }
 
     @Test
+    fun sessionsV2ApiCutoverIsImmediate() {
+        assertEquals("sdk_sessions_v2_api_cutover", FeatureFlag.SDK_SESSIONS_V2_API_CUTOVER.key)
+        assertEquals(
+            FeatureActivationMode.IMMEDIATE,
+            FeatureFlag.SDK_SESSIONS_V2_API_CUTOVER.activationMode,
+        )
+    }
+
+    @Test
     fun oprepoBackgroundHoldIsImmediateAndOffWhenAbsent() {
         assertEquals("sdk_oprepo_background_hold", FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD.key)
         assertEquals(

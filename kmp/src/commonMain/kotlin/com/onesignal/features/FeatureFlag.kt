@@ -79,9 +79,20 @@ enum class FeatureFlag(
     ),
 
     /**
-     * Hold OpRepo HTTP under SyncJob when the app is backgrounded. Absent means off (legacy:
-     * daemon-thread execute after batching). IMMEDIATE so a hangup kill-switch lands on the next
-     * flags fetch without a cold start.
+     * Routes session reporting through the sessions API instead of the legacy session paths.
+     * IMMEDIATE because hosts capture the value once at session start, so a session never mixes
+     * paths and a kill switch reaches the next session without a cold start. Session logic must
+     * read the value captured on the session record, not [FeatureManager.isEnabled], which can
+     * change mid-session.
+     */
+    SDK_SESSIONS_V2_API_CUTOVER(
+        "sdk_sessions_v2_api_cutover",
+        FeatureActivationMode.IMMEDIATE,
+    ),
+
+    /**
+     * Hold OpRepo HTTP under SyncJob when the app is backgrounded. Absent means off.
+     * IMMEDIATE so the gate lands on the next flags fetch without a cold start.
      */
     SDK_OPREPO_BACKGROUND_HOLD(
         "sdk_oprepo_background_hold",
