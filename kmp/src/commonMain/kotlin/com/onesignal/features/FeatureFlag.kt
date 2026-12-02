@@ -92,11 +92,11 @@ enum class FeatureFlag(
 
     /**
      * Hold OpRepo HTTP under SyncJob when the app is backgrounded. Absent means off.
-     * IMMEDIATE so the gate lands on the next flags fetch without a cold start.
+     * APP_STARTUP because OpRepo scheduling and execution live for the process.
      */
     SDK_OPREPO_BACKGROUND_HOLD(
         "sdk_oprepo_background_hold",
-        FeatureActivationMode.IMMEDIATE,
+        FeatureActivationMode.APP_STARTUP,
     ),
     ;
 

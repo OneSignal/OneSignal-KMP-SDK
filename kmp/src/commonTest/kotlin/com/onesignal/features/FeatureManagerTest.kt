@@ -89,10 +89,10 @@ class FeatureFlagTest {
     }
 
     @Test
-    fun oprepoBackgroundHoldIsImmediateAndOffWhenAbsent() {
+    fun oprepoBackgroundHoldIsAppStartupAndOffWhenAbsent() {
         assertEquals("sdk_oprepo_background_hold", FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD.key)
         assertEquals(
-            FeatureActivationMode.IMMEDIATE,
+            FeatureActivationMode.APP_STARTUP,
             FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD.activationMode,
         )
         val absent = FeatureManager()
@@ -102,6 +102,12 @@ class FeatureFlagTest {
         val present = FeatureManager()
         present.refresh(listOf("sdk_oprepo_background_hold"), applyAppStartupFlags = true)
         assertTrue(present.isEnabled(FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD))
+
+        // Latched for the process: a later fetch only takes effect on the next run.
+        present.refresh(emptyList(), applyAppStartupFlags = false)
+        assertTrue(present.isEnabled(FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD))
+        absent.refresh(listOf("sdk_oprepo_background_hold"), applyAppStartupFlags = false)
+        assertFalse(absent.isEnabled(FeatureFlag.SDK_OPREPO_BACKGROUND_HOLD))
     }
 }
 
