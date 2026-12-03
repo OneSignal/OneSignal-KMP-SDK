@@ -89,6 +89,15 @@ enum class FeatureFlag(
         "sdk_sessions_v2_api_cutover",
         FeatureActivationMode.IMMEDIATE,
     ),
+
+    /**
+     * Hold OpRepo HTTP under SyncJob when the app is backgrounded. Absent means off.
+     * APP_STARTUP because OpRepo scheduling and execution live for the process.
+     */
+    SDK_OPREPO_BACKGROUND_HOLD(
+        "sdk_oprepo_background_hold",
+        FeatureActivationMode.APP_STARTUP,
+    ),
     ;
 
     fun isEnabledIn(enabledKeys: Set<String>): Boolean = enabledKeys.contains(key)
