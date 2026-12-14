@@ -70,15 +70,6 @@ enum class FeatureFlag(
     ),
 
     /**
-     * Present means the never-crash init path. APP_STARTUP because the implementation is chosen once per process.
-     * Absent means the legacy path, so the rollout stays off until Turbine sends the flag.
-     */
-    SDK_NEVER_CRASH_ENABLED(
-        "sdk_never_crash_enabled",
-        FeatureActivationMode.APP_STARTUP,
-    ),
-
-    /**
      * Routes session reporting through the sessions API instead of the legacy session paths.
      * IMMEDIATE because hosts capture the value once at session start, so a session never mixes
      * paths and a kill switch reaches the next session without a cold start. Session logic must
